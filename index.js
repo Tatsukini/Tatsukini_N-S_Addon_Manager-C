@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Tatsukini
+﻿// Copyright (C) 2026 Tatsukini
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Tatsukini_N//S_Addon_Manager — NEON//SCOPE 的插件管理器本体。
@@ -10,6 +10,7 @@ const STYLE = `
 .am-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 5px;
   background: rgba(255,255,255,.025); font-size: 10px; color: #cbb9c4; margin-bottom: 4px; }
 .am-row-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.am-row-api { opacity: .55; margin-left: 6px; }
 .am-row-name em { font-style: normal; font: 8px var(--mono, monospace); color: #7e6a77; margin-left: 6px; }
 .am-row-meta { flex: 0 0 auto; font: 8px var(--mono, monospace); color: #6f5b68; max-width: 180px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -68,6 +69,8 @@ function render(env) {
     const row = el('div', { class: `am-row${plugin.enabled ? '' : ' disabled'}` });
     const name = el('span', { class: 'am-row-name' }, plugin.name || plugin.id);
     name.appendChild(el('em', {}, `v${plugin.version || '0.0.0'}${plugin.enabled ? '' : ' · 已停用'}`));
+    // 显示插件声明的 API 版本：宿主 API 升级后，低版本插件可能需要更新
+    if (plugin.apiVersion) name.appendChild(el('em', { class: 'am-row-api' }, `API v${plugin.apiVersion}`));
     row.appendChild(name);
     row.appendChild(el('span', { class: 'am-row-meta' }, String(plugin.source || '').replace(/^https?:\/\/(www\.)?github\.com\//, '')));
 
