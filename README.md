@@ -1,4 +1,6 @@
-# Tatsukini_N//S_Addon_Manager
+﻿# Tatsukini_N//S_Addon_Manager
+
+> v0.1.0 起适配插件 API v3（加载器 / 钩子分层）。管理器不再随本体打包，需在设置 → 插件里手动安装。
 
 **NEON//SCOPE 的插件管理器本体**（Canary 频道）。
 
