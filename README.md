@@ -4,6 +4,7 @@
 
 - 插件 ID：`tatsukini-n-s-addon-manager-c`
 - 频道：**C**（Canary，许可 AGPL-3.0-or-later）
+- 版本：`0.1.2`（对应宿主 `V0.1.4_Alpha_Canary_1222_04`；插件 API v3）
 - 另一个频道：[`Tatsukini/Tatsukini_N-S_Addon_Manager-R`](https://github.com/Tatsukini/Tatsukini_N-S_Addon_Manager-R)（稳定版）
 
 ## 安装
