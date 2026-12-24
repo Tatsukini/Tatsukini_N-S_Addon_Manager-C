@@ -301,7 +301,7 @@ context.settings.onChange(({ key, value }) => { /* 更新缓存，下一帧生�
 | `settings` | `{ plugin, key, value }` | 插件设置变更（本窗口或其他窗口保存） |
 | `options` | `{ type, id, key, value, options }` | 模块参数变更 |
 | `project` | `{ action: 'load' }` | 载入工程存档 |
-| `analysis` | `{ duration, bpm, drops }` | 离线分析完成（含 `force` 重算）；此时 `audio.getAnalysis()` 可取完整结果 |
+| `analysis` | `{ duration, bpm, drops }`（`drops` 为候选数量） | 离线分析完成（含 `force` 重算）；此时 `audio.getAnalysis()` 可取完整结果 |
 
 事件在任意窗口保存设置后都会同步；绘制仍是连续进行的，事件只用于更新缓存或发起请求。
 
