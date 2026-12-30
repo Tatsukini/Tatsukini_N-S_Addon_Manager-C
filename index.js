@@ -74,6 +74,10 @@ function render(env) {
     row.appendChild(name);
     row.appendChild(el('span', { class: 'am-row-meta' }, String(plugin.source || '').replace(/^https?:\/\/(www\.)?github\.com\//, '')));
 
+    if (plugin.id === env.pluginId) {
+      container.appendChild(row);
+      continue;
+    }
     const toggle = el('button', { type: 'button', class: 'mini-action' }, plugin.enabled ? '停用' : '启用');
     toggle.addEventListener('click', async () => {
       toggle.setAttribute('disabled', 'disabled');
@@ -120,6 +124,7 @@ function render(env) {
     const kind = raw.includes('/') && !raw.startsWith('@') ? 'github' : 'pnpm';
     try {
       const record = await addons.install(raw, kind);
+      if (record?.lastError) throw Error(record.lastError);
       env.toast(record ? `已安装 ${record.name} v${record.version}` : '安装已取消', record ? 'success' : 'info');
       if (record) input.value = '';
     } catch (err) {
@@ -134,7 +139,9 @@ function render(env) {
 }
 
 export async function activate(context) {
-  api = context.addons || null;
+  if (context.version?.channel !== 'canary' || context.apiVersion < 3 || !context.addons?.list)
+    throw Error('需要 canary 频道的宿主 API 3 和管理器接口');
+  api = context.addons;
   context.registerSettingsPanel({
     id: 'addon-manager',
     label: '插件管理器',

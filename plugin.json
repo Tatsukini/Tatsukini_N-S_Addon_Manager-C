@@ -1,10 +1,10 @@
 {
   "name": "Tatsukini_N//S_Addon_Manager",
   "id": "tatsukini-n-s-addon-manager-c",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "apiVersion": 3,
   "entry": "index.js",
-  "description": "NEON//SCOPE 插件管理器本体 · V0.1.2 for N/S V0.1.4_1222_04 C（Canary 频道）· 支持插件 API v3",
+  "description": "Canary · 宿主 API 3 · 按需安装的插件管理器",
   "author": "Tatsukini",
   "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/Tatsukini/Tatsukini_N-S_Addon_Manager-C",
@@ -17,5 +17,12 @@
     "plugins",
     "canary"
   ],
-  "icon": "icon.png"
+  "icon": "icon.png",
+  "compatibility": {
+    "channels": [
+      "canary"
+    ],
+    "minVersion": "0.1.4",
+    "minBuild": "1222_04"
+  }
 }

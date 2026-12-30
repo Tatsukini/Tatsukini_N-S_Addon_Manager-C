@@ -1,3 +1,11 @@
+# 频道兼容说明
+
+当前管理器 0.1.3 使用宿主 API 3。公开构建请在设置的插件页主动下载，开发构建默认内置。仅当前频道官方 GitHub 管理器可使用 context.addons。公共工具插件为可选组件，工具层 version 为 2，hostApiVersion 为 3。
+
+## 历史规范存档
+
+下文保留旧版接口供维护使用。当前接口以主程序同一构建附带的 PLUGIN_SPEC.md 为准。
+
 # NEON//SCOPE 插件规范
 
 版本：`3`（apiVersion 1 / 2 / 3；当前宿主 API 3）

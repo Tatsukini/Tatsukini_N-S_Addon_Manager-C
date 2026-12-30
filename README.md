@@ -4,18 +4,18 @@
 
 - 插件 ID：`tatsukini-n-s-addon-manager-c`
 - 频道：**C**（Canary，许可 AGPL-3.0-or-later）
-- 版本：`0.1.2`（对应宿主 `V0.1.4_Alpha_Canary_1222_04`；插件 API v3）
+- 版本：`0.1.3`（对应宿主 `V0.1.4_Alpha_Canary_1222_04`；插件 API v3）
 - 另一个频道：[`Tatsukini/Tatsukini_N-S_Addon_Manager-R`](https://github.com/Tatsukini/Tatsukini_N-S_Addon_Manager-R)（稳定版）
 
 ## 安装
 
-NEON//SCOPE → 设置 → 插件 → 从 GitHub 安装：
+NEON//SCOPE → 设置 → 插件 → 下载插件管理器。官方来源如下。
 
 ```
 Tatsukini/Tatsukini_N-S_Addon_Manager-C
 ```
 
-管理器不再随本体打包。宿主会在每次加载插件前核对它，缺失时按当前频道自动补装。
+新公开构建通过“设置 → 插件 → 下载插件管理器”按需安装 C。自用构建内置。已安装的普通插件可以离线加载。
 
 ## 能力
 
